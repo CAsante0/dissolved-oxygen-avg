@@ -22,7 +22,7 @@ run_analysis <- function(context) {
     basename(normalizePath(input_folderpath, mustWork = FALSE))
   }
   
-  profile_output_dir <- file.path(output_directory_path, profile_name)
+  profile_output_dir <- file.path(output_directory_path)
   dir.create(profile_output_dir, recursive = TRUE, showWarnings = FALSE)
   
   message(paste("Starting Heatmap Generation. Input:", input_folderpath))
