@@ -59,9 +59,11 @@ run_analysis <- function(context) {
     
     plot_filename    <- paste0("DO_Heatmap_", current_month, ".png")
     csv_filename     <- paste0("DO_Heatmap_", current_month, ".csv")
-    plot_destination <- file.path(profile_output_dir, plot_filename)
-    csv_destination  <- file.path(profile_output_dir, csv_filename)
+    plot_destination <- file.path(profile_output_dir, "heatmap", plot_filename)
+    csv_destination  <- file.path(profile_output_dir, "tables", csv_filename)
+
     
+   
     # Idempotency Check (requires both PNG and CSV to exist before skipping)
     if (file.exists(plot_destination) && file.exists(csv_destination)) {
       message(paste("Skipping", current_month, "- Map and CSV already exist."))
